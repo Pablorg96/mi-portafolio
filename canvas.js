@@ -475,6 +475,7 @@
   $('modalNext').addEventListener('click', function () { window.abrirModal((actual + 1) % casos.length); });
   document.addEventListener('keydown', function (e) {
     if (!modal.classList.contains('active')) return;
+    if (e.target.tagName === 'VIDEO' && e.key !== 'Escape') return; // flechas = avanzar el vídeo
     if (e.key === 'Escape') cerrarModal();
     else if (e.key === 'ArrowLeft') $('modalPrev').click();
     else if (e.key === 'ArrowRight') $('modalNext').click();

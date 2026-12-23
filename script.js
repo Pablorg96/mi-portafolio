@@ -21,7 +21,9 @@ const casos = [
         image: "images/completa_hub.jpg"
     },
     {
-        type: "image",
+        type: "film",
+        film: "videos/horixon-app.mp4?v=1",
+        poster: "images/horixon-app-poster.jpg?v=1",
         title: "HORIXON — Diseño de Aplicación Móvil",
         desc: "Diseño de la plataforma digital del ecosistema médico Horixon MedTech. Connected Care Platform B2B2C que conecta el trabajo del paciente en casa con el seguimiento clínico profesional: programas prescritos, ejercicios guiados, informes de evolución y contenido educativo en eyaculación precoz, disfunción eréctil y suelo pélvico. Integrable con Control, Trainer, Ring, VED/Pump y Pelvic.",
         image: "images/completa_horixon.jpg"
@@ -36,7 +38,25 @@ function abrirModal(index) {
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
 
-    if (caso.type === "image") {
+    // Vídeo propio (mp4) + imagen del diseño debajo de la información
+    const film = document.getElementById("modalFilm");
+    const extra = document.getElementById("modalExtra");
+    pararFilm();
+
+    if (caso.type === "film") {
+        modalVideo.style.display = "none";
+        modalVideo.src = "";
+        modalImage.style.display = "none";
+        modalImage.src = "";
+        film.poster = caso.poster;
+        film.src = caso.film;
+        film.setAttribute("aria-label", "Vídeo: " + caso.title);
+        film.style.display = "block";
+        const p = film.play();
+        if (p) p.catch(() => {});
+        extra.querySelector("img").src = caso.image;
+        extra.hidden = false;
+    } else if (caso.type === "image") {
         modalVideo.style.display = "none";
         modalVideo.src = "";
         modalImage.style.display = "block";
@@ -55,7 +75,17 @@ function abrirModal(index) {
     document.body.style.overflow = "hidden";
 }
 
+function pararFilm() {
+    const film = document.getElementById("modalFilm");
+    film.pause();
+    film.removeAttribute("src");
+    film.load();
+    film.style.display = "none";
+    document.getElementById("modalExtra").hidden = true;
+}
+
 function cerrarModal() {
+    pararFilm();
     const modal = document.getElementById("modal");
     modal.classList.remove("active");
     document.getElementById("modalVideo").src = "";

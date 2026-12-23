@@ -64,7 +64,7 @@
     <link rel="stylesheet" href="style.css?v=11">
     <link rel="preload" href="fonts/DMMono-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="canvas.css?v=111">
+    <link rel="stylesheet" href="canvas.css?v=112">
 </head>
 <body>
     <a class="skip-link" href="#servicios">Saltar al contenido</a>
@@ -358,7 +358,7 @@
                     <div class="caso-imagen">
                         <img loading="lazy" decoding="async" src="images/horixon-portada.jpg" alt="HORIXON">
                         <div class="caso-overlay">
-                            <span class="play-btn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.6" cy="6.6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 10 L14 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.6 4.7 V8.5 M4.7 6.6 H8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b>Ver proyecto</b></span>
+                            <span class="play-btn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 L13 8 L4 13.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Ver vídeo</b></span>
                         </div>
                     </div>
                     <h3>HORIXON</h3>
@@ -406,6 +406,7 @@
                     <div class="modal-video">
                         <iframe id="modalVideo" width="100%" height="600" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         <img id="modalImage" src="" alt="" style="display:none;">
+                        <video id="modalFilm" controls playsinline preload="none" style="display:none;"></video>
                     </div>
                     <i class="hd tl"></i><i class="hd tm"></i><i class="hd tr"></i><i class="hd ml"></i><i class="hd mr"></i><i class="hd bl"></i><i class="hd bm"></i><i class="hd br"></i>
                 </div>
@@ -423,6 +424,7 @@
                         <p id="modalDesc"></p>
                     </div>
                 </div>
+                <figure class="modal-extra" id="modalExtra" hidden><img src="data:," alt="Pantallas del diseño de la app"></figure>
             </div>
         </div>
     </div>
@@ -648,7 +650,7 @@
 
     <script src="vendor/gsap.min.js"></script>
     <script src="vendor/ScrollTrigger.min.js"></script>
-    <script src="script.js?v=21"></script>
-    <script src="canvas.js?v=46"></script>
+    <script src="script.js?v=22"></script>
+    <script src="canvas.js?v=47"></script>
 </body>
 </html>
